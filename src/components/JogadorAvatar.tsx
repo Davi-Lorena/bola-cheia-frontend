@@ -13,7 +13,7 @@ interface JogadorAvatarProps {
 // se o nome tiver mais de 2 palavras, pega a primeira letra da ultima e abrevia (ex.: Paulo Henrique Ganso => PAULO G.)
 function abreviaNome(nome: string) {
     const palavras = nome.trim().split(/\s+/)
-    const primeiro = palavras[0].slice(0, 6)
+    const primeiro = palavras[0].slice(0, 7)
 
     if (palavras.length === 1) return primeiro.toUpperCase()
 
