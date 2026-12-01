@@ -13,19 +13,23 @@ interface JogadorAvatarProps {
 // se o nome tiver mais de 2 palavras, pega a primeira letra da ultima e abrevia (ex.: Paulo Henrique Ganso => PAULO G.)
 function abreviaNome(nome: string) {
     const palavras = nome.trim().split(/\s+/)
+    const primeiro = palavras[0].slice(0, 6)
 
-    if (palavras.length === 1) return palavras[0].toUpperCase()
+    if (palavras.length === 1) return primeiro.toUpperCase()
 
-    return (palavras[0] + " " + palavras[palavras.length - 1][0] + ".").toUpperCase()
+    return (primeiro + " " + palavras[palavras.length - 1][0] + ".").toUpperCase()
 }
 
 export function JogadorAvatar({ nome, fotoUrl, className = "" }: JogadorAvatarProps) {
-
+    
     const [fotoComErro, setFotoComErro] = useState<string | null>(null)
     const mostrarFoto = Boolean(fotoUrl) && fotoUrl !== fotoComErro
 
     return (
-        <span className={`avatar shrink-0 overflow-hidden text-sm ${className}`} aria-hidden="true">
+        <span
+            className={`avatar shrink-0 overflow-hidden text-center text-[10px] leading-tight font-bold ${className}`}
+            aria-hidden="true"
+        >
             {mostrarFoto ? (
                 <img
                     src={fotoUrl!}
@@ -33,9 +37,9 @@ export function JogadorAvatar({ nome, fotoUrl, className = "" }: JogadorAvatarPr
                     className="h-full w-full object-cover object-top"
                     onError={() => setFotoComErro(fotoUrl!)}
                 />
-            ) : 
-                (abreviaNome(nome))
-            }
+            ) : (
+                <span className="px-1">{abreviaNome(nome)}</span>
+            )}
         </span>
     )
 }
