@@ -95,3 +95,151 @@
     font-size: 28px;
   }
 }
+
+/* =========================================================
+   Componentes prontos (use com className="...")
+   Ex.: <button className="btn btn-primary">Salvar</button>
+   ========================================================= */
+@layer components {
+  /* Botões: altura 48px, raio 8px, peso 600 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Ação principal: só um botão verde por tela */
+  .btn-primary {
+    background: var(--green);
+    color: var(--on-green); /* nunca branco */
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Botão "Cancelar" */
+  .btn-cancel {
+    background: transparent;
+    border-color: var(--border-input);
+    color: var(--text);
+  }
+
+  .btn-danger {
+    background: transparent;
+    border-color: var(--error);
+    color: var(--error);
+  }
+
+  /* Formulários */
+  .label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  /* Campo com erro: use aria-invalid="true" no input */
+  .input[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+
+  .field-error {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--error);
+  }
+
+  /* Card: fundo de superfície, raio 16px */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  /* Tabela (coloque dentro de um .card com overflow-x: auto) */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .table td {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Números de destaque (gols, ranking) em amarelo */
+  .stat {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+
+  /* Avatar redondo com as iniciais do jogador */
+  .avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface-hi);
+    color: var(--green-light);
+    font-weight: 600;
+  }
+
+  /* Container das páginas: 1200px (lista) ou 1000px (formulário) */
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+
+  .container-narrow {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+}
