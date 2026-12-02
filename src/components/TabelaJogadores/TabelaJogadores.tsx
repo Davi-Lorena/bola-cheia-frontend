@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { JogadorAvatar } from "@/components/JogadorAvatar"
+import { JogadorAvatar } from "@/components/JogadorAvatar/JogadorAvatar"
 import { Jogador } from "@/tipos/jogador"
 
 interface TabelaJogadoresProps {

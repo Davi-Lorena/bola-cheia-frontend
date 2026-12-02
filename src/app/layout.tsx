@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { Toaster } from "sonner";
-import { Header } from "@/components/Header";
+import { Header } from "@/components/Header/Header";
 import "./globals.css";
 
 // Fontes do Guia de Estilo:
