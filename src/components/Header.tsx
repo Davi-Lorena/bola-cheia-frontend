@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -23,10 +24,7 @@ function Logo() {
       href="/"
       className="flex items-center gap-3 font-display text-2xl font-bold uppercase tracking-[0.04em] text-text hover:text-text"
     >
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" stroke="var(--yellow)" strokeWidth="2" />
-        <path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z" stroke="var(--yellow)" strokeWidth="1.8" />
-      </svg>
+        <Image src="./bola-cheia-icone.svg" alt="Ícone Bola Cheia" width={40} height={40}/>
       Bola Cheia
     </Link>
   );
