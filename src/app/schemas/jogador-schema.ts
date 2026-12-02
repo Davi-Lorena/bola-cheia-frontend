@@ -1,6 +1,7 @@
 import z from "zod"
 
 export const divisoes = ["Série A", "Série B", "Série C", "Série D"] as const
+export const posicoes = ["Goleiro", "Zagueiro", "Lateral", "Meio-campo", "Atacante"] as const
 
 export const jogadorSchema = z.object({
     nome: z.string().trim().min(1, {message: "Informe o nome do jogador."}).max(60, {message: "O nome deve ter no máximo 60 caracteres."}),
