@@ -18,12 +18,12 @@ export default function NovoJogadorPage() {
         await createJogador(dados)
 
         toast.success("Jogador cadastrado com sucesso")
-        setFormKey((atual) => atual++)
+        setFormKey((atual) => atual + 1)
         router.push("/jogadores")
     }
 
     function cancelar() {
-        setFormKey((atual) => atual++)
+        setFormKey((atual) => atual + 1)
         router.push("/jogadores")
     }
 
