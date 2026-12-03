@@ -5,7 +5,13 @@ import { useState } from "react"
 interface JogadorAvatarProps {
     nome: string
     fotoUrl?: string | null
+    tamanho?: "padrao" | "grande"
     className?: string
+}
+
+const classesTamanho = {
+    padrao: "text-[10px]",
+    grande: "h-[120px] w-[120px] border-[3px] border-yellow text-lg"
 }
 
 // "Ronaldo" => "RONALDO"
@@ -20,16 +26,14 @@ function abreviaNome(nome: string) {
     return (primeiro + " " + palavras[palavras.length - 1][0] + ".").toUpperCase()
 }
 
-export function JogadorAvatar({ nome, fotoUrl, className = "" }: JogadorAvatarProps) {
+export function JogadorAvatar({ nome, fotoUrl, tamanho = "padrao", className = "" }: JogadorAvatarProps) {
     
     const [fotoComErro, setFotoComErro] = useState<string | null>(null)
     const mostrarFoto = Boolean(fotoUrl) && fotoUrl !== fotoComErro
 
     return (
-        <span
-            className={`avatar shrink-0 overflow-hidden text-center text-[10px] leading-tight font-bold ${className}`}
-            aria-hidden="true"
-        >
+        <span className={`avatar shrink-0 overflow-hidden text-center leading-tight font-bold ${classesTamanho[tamanho]} ${className}`}>
+            
             {mostrarFoto ? (
                 <img
                     src={fotoUrl!}
