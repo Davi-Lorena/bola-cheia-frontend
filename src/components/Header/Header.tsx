@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Logo from "../Logo/Logo";
 
 // Itens do menu (igual ao protótipo). Se alguém mudar o nome de uma
 // rota/pasta em src/app, é só ajustar o href aqui.
@@ -18,17 +19,6 @@ const TOKEN_KEY = "token";
 const USUARIO_KEY = "usuario";
 
 // Logo: bola amarela + "BOLA CHEIA"
-function Logo() {
-  return (
-    <Link
-      href="/"
-      className="flex items-center gap-3 font-display text-2xl font-bold uppercase tracking-[0.04em] text-text hover:text-text"
-    >
-        <Image src="./bola-cheia-icone.svg" alt="Ícone Bola Cheia" width={40} height={40}/>
-      Bola Cheia
-    </Link>
-  );
-}
 
 export function Header() {
   const pathname = usePathname();
@@ -55,7 +45,7 @@ export function Header() {
     "flex flex-wrap items-center justify-between gap-4 border-b border-border bg-bg-header px-10 py-4";
 
   // Tela de cadastro: só o logo e o link "Já tenho conta"
-  if (pathname === "/cadastro") {
+  if (pathname === "/createUser") {
     return (
       <header className={classeHeader}>
         <Logo />
