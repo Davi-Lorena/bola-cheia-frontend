@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useUsuarioLogado } from "@/hooks/useUsuarioLogado";
 
 // Itens do menu (igual ao protótipo). Se alguém mudar o nome de uma
 // rota/pasta em src/app, é só ajustar o href aqui.
@@ -35,12 +35,8 @@ function Logo() {
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const [usuario, setUsuario] = useState("");
-
-  // Lê o nome do usuário salvo no login (só existe no navegador)
-  useEffect(() => {
-    setUsuario(localStorage.getItem(USUARIO_KEY) ?? "");
-  }, [pathname]);
+  // Nome do usuário salvo no login (lido do localStorage pelo hook)
+  const usuario = useUsuarioLogado();
 
   function sair() {
     localStorage.removeItem(TOKEN_KEY);
