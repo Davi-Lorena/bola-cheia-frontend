@@ -1,6 +1,7 @@
 "use client"
 
 import { divisoes, jogadorSchema, posicoes } from "@/app/schemas/jogador-schema";
+import { BuscaJogadorExterno, DadosExternos } from "@/components/BuscaJogadorExterno";
 import { CreateJogadorDTO, Jogador } from "@/tipos/jogador";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
@@ -31,6 +32,18 @@ export function JogadorForm({ jogadorInicial, textoBotao, onSubmit, onCancelar }
     const opcoesPosicao: string[] = [...posicoes]
     if (posicao && !opcoesPosicao.includes(posicao)) {
         opcoesPosicao.push(posicao)
+    }
+
+    // Chamada pela busca na API externa: preenche os campos com os dados escolhidos
+    function usarDadosExternos(dados: DadosExternos) {
+        setNome(dados.nome)
+        setTime(dados.time)
+        setPosicao(dados.posicao)
+        setFotoUrl(dados.fotoUrl)
+        if (dados.divisao) setDivisao(dados.divisao)
+
+        // Limpa os erros antigos desses campos
+        setErros((atuais) => ({ ...atuais, nome: undefined, time: undefined, posicao: undefined, fotoUrl: undefined }))
     }
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -78,7 +91,11 @@ export function JogadorForm({ jogadorInicial, textoBotao, onSubmit, onCancelar }
     }
     
     return (
-        // noValidate desliga as mensagens do navegador, para aparecerem só as do Zod
+        <>
+        {/* A busca na API externa só aparece no cadastro (na edição já existe jogadorInicial) */}
+        {!jogadorInicial && <BuscaJogadorExterno onUsarDados={usarDadosExternos} />}
+
+        {/* noValidate desliga as mensagens do navegador, para aparecerem só as do Zod */}
         <form onSubmit={handleSubmit} noValidate className="card grid gap-5 md:grid-cols-6">
 
             <div className="md:col-span-3">
@@ -190,5 +207,6 @@ export function JogadorForm({ jogadorInicial, textoBotao, onSubmit, onCancelar }
                 </button>
             </div>
         </form>
+        </>
     )
 }
