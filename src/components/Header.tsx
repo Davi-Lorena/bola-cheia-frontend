@@ -12,6 +12,16 @@ const menu = [
   { href: "/jogadores/novo", label: "Novo jogador" },
 ];
 
+// Diz se um item do menu deve ficar destacado na página atual
+function estaAtivo(href: string, pathname: string) {
+  
+  if (href === "/jogadores") {
+    return pathname.startsWith("/jogadores") && pathname !== "/jogadores/novo";
+  }
+
+  return pathname === href;
+}
+
 // Onde o login guarda o token e o usuário (combinar com o Davi)
 const TOKEN_KEY = "token";
 const USUARIO_KEY = "usuario";
@@ -71,7 +81,7 @@ export function Header() {
       <nav aria-label="Menu principal">
         <ul className="flex flex-wrap gap-2">
           {menu.map((item) => {
-            const ativo = pathname === item.href;
+            const ativo = estaAtivo(item.href, pathname);
 
             return (
               <li key={item.href}>
