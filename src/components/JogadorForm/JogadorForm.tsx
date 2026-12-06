@@ -1,7 +1,7 @@
 "use client"
 
 import { divisoes, jogadorSchema, posicoes } from "@/app/schemas/jogador-schema";
-import { BuscaJogadorExterno, DadosExternos } from "@/components/BuscaJogadorExterno";
+import { BuscaJogadorExterno, DadosExternos } from "@/components/BuscaJogador/BuscaJogadorExterno";
 import { CreateJogadorDTO, Jogador } from "@/tipos/jogador";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
