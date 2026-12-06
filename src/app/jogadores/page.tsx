@@ -3,9 +3,9 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
-import { FormFiltros } from "@/components/FormFiltros"
-import { ModalConfirmacao } from "@/components/ModalConfirmacao"
-import { TabelaJogadores } from "@/components/TabelaJogadores"
+import { FormFiltros } from "@/components/FormFiltros/FormFiltros"
+import { ModalConfirmacao } from "@/components/ModalConfirmacao/ModalConfirmacao"
+import { TabelaJogadores } from "@/components/TabelaJogadores/TabelaJogadores"
 import { deleteJogador, getJogadores, getTimes } from "@/services/jogadores-service"
 import { FiltrosJogadores, Jogador } from "@/tipos/jogador"
 

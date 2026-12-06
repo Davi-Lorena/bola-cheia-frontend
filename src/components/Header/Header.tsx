@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useUsuarioLogado } from "@/hooks/useUsuarioLogado";
+import Logo from "../Logo/Logo";
 
 // Itens do menu (igual ao protótipo). Se alguém mudar o nome de uma
 // rota/pasta em src/app, é só ajustar o href aqui.
@@ -29,20 +31,6 @@ const TOKEN_KEY = "token";
 const USUARIO_KEY = "usuario";
 
 // Logo: bola amarela + "BOLA CHEIA"
-function Logo() {
-  return (
-    <Link
-      href="/"
-      className="flex items-center gap-3 font-display text-2xl font-bold uppercase tracking-[0.04em] text-text hover:text-text"
-    >
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" stroke="var(--yellow)" strokeWidth="2" />
-        <path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z" stroke="var(--yellow)" strokeWidth="1.8" />
-      </svg>
-      Bola Cheia
-    </Link>
-  );
-}
 
 export function Header() {
   const pathname = usePathname();
@@ -65,7 +53,7 @@ export function Header() {
     "flex flex-wrap items-center justify-between gap-4 border-b border-border bg-bg-header px-5 py-4 md:px-10";
 
   // Tela de cadastro: só o logo e o link "Já tenho conta"
-  if (pathname === "/cadastro") {
+  if (pathname === "/createUser") {
     return (
       <header className={classeHeader}>
         <Logo />
