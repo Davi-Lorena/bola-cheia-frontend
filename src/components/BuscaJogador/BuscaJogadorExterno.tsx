@@ -1,6 +1,6 @@
 "use client"
 
-import { JogadorAvatar } from "@/components/JogadorAvatar"
+import { JogadorAvatar } from "@/components/JogadorAvatar/JogadorAvatar"
 import { buscarJogadoresExternos, buscarTimesExternos, JogadorExterno } from "@/services/externo-service"
 import { divisaoDaLiga, traduzirPosicao } from "@/utils/externo"
 import { FormEvent, useId, useState } from "react"
