@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useUsuarioLogado } from "@/hooks/useUsuarioLogado";
+import { AuthGuard } from "@/components/AuthGuard/AuthGuard";
 import { toast } from "sonner";
 import { getJogadores } from "@/services/jogadores-service";
 import { Jogador } from "@/tipos/jogador";
@@ -14,7 +15,17 @@ import {
   totalDeTimes,
 } from "@/utils/estatisticas";
 
+// A página é protegida pelo AuthGuard (o mesmo das telas de jogadores):
+// sem token, o usuário vai para o login antes de buscar qualquer dado.
 export default function Dashboard() {
+  return (
+    <AuthGuard>
+      <DashboardConteudo />
+    </AuthGuard>
+  );
+}
+
+function DashboardConteudo() {
   const [jogadores, setJogadores] = useState<Jogador[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
