@@ -45,6 +45,8 @@ export default function FormLogin() {
         try {
             const {token} = await login(result.data)
             localStorage.setItem("token", token)
+            setEmail("")
+            setPassword("")
             toast.success("Login Realizado!")
             router.push("/")
             router.refresh()
@@ -63,14 +65,14 @@ export default function FormLogin() {
             {/* E-mail */}
             <div className="flex flex-col my-6">
                 <label htmlFor="email" className="label">E-mail</label>
-                <input type="email" name="email" id="email" className="input" placeholder="E-mail" aria-label="E-mail"onChange={(e) => {setEmail(e.target.value); setErroEmail("")}} aria-invalid={Boolean(erroEmail)}/>
+                <input type="email" name="email" id="email" className="input" placeholder="E-mail" aria-label="E-mail"onChange={(e) => {setEmail(e.target.value); setErroEmail("")}} aria-invalid={Boolean(erroEmail)} value={email}/>
                 {erroEmail && <p className="field-error">{erroEmail}</p>}
             </div>
 
             {/* Senha */}
             <div className="flex flex-col my-6">
                 <label htmlFor="password" className="label">Senha</label>
-                <input type="password" name="password" id="password" className="input" placeholder="Senha" aria-label="Senha"onChange={(e) => {setPassword(e.target.value); setErroPassword("")}} aria-invalid={Boolean(erroPassword)}/>
+                <input type="password" name="password" id="password" className="input" placeholder="Senha" aria-label="Senha"onChange={(e) => {setPassword(e.target.value); setErroPassword("")}} aria-invalid={Boolean(erroPassword)} value={password}/>
                 {erroPassword && <p className="field-error">{erroPassword}</p>}
             </div>
 
