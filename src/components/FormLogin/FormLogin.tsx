@@ -43,8 +43,10 @@ export default function FormLogin() {
         limpaCamposErro()
 
         try {
-            const {token} = await login(result.data)
+            const {token, user} = await login(result.data)
             localStorage.setItem("token", token)
+            // Guarda o nome para o Header e o Dashboard mostrarem ("Olá, Theo")
+            localStorage.setItem("usuario", user.name)
             toast.success("Login Realizado!")
             router.push("/")
             router.refresh()
